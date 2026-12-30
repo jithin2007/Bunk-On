@@ -1,0 +1,30 @@
+@import '@fontsource/bagel-fat-one/latin-400.css';
+@import '@fontsource-variable/dm-sans';
+@import 'tailwindcss';
+
+@theme {
+  --color-purple: #873eff;
+  --color-lime: #b8ff45;
+  --color-blue: #3867ff;
+  --color-yellow: #ffe45e;
+  --color-paper: #fffdf5;
+  --color-ink: #211a35;
+  --color-green: #6be585;
+  --color-red: #ff8a7a;
+  --color-red-soft: #ffe1dc;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bagel Fat One', 'DM Sans Variable', system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper) radial-gradient(rgb(33 26 53 / 0.09) 1.5px, transparent 1.5px) 0 0 / 22px 22px;
+  color: var(--color-ink);
+}
+.press { border: 2.5px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); transition: transform 0.1s, box-shadow 0.1s; cursor: pointer; }
+.press:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--color-ink); }
+.press:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--color-ink); }
+.press:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; }
+.stripes { background-image: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(33 26 53 / 0.16) 8px 14px); }
+.ticket { box-shadow: 7px 7px 0 var(--color-ink); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

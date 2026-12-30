@@ -1,0 +1,53 @@
+name: Build apps
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:app
+      - name: Build signed APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Add the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets first."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/bunkon.keystore"
+          export KEYSTORE_FILE="$RUNNER_TEMP/bunkon.keystore"
+          cd android && chmod +x gradlew && ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/bunk-on.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bunk-on-android
+          path: bunk-on.apk
+      # Pressing "Run workflow" also publishes the APK as a release people can download.
+      - name: Publish release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0.$GITHUB_RUN_NUMBER" bunk-on.apk --title "Bunk On 1.0.$GITHUB_RUN_NUMBER" --notes "Android app. Download bunk-on.apk below." --target "$GITHUB_SHA"
+  ios:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build:app
+      # Compile check only. Installing on an iPhone needs an Apple Developer signing identity.
+      - run: >
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

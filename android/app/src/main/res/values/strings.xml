@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bunk On</string>
+    <string name="title_activity_main">Bunk On</string>
+    <string name="package_name">in.bunkon.app</string>
+    <string name="custom_url_scheme">in.bunkon.app</string>
+</resources>

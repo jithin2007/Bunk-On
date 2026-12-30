@@ -16,6 +16,14 @@
 3. If Android blocks it, tap **Settings**, allow your browser to install apps, then go back.
 4. Tap **Install**.
 
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/19fbd08d-52df-44f3-9b5d-17603b15a10b" />
+
+
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/f8332962-cc69-410e-895b-28d1f7ff3780" />
+
+<img width="1895" height="906" alt="image" src="https://github.com/user-attachments/assets/4c7bcf57-f304-4364-ab2c-6b22908fead8" />
+
+
 ## How to use it
 1. Open eSPro and sign in.
 2. Go to **Attendance**, then **Course Overview**, then **Download Report**.

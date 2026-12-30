@@ -6,8 +6,8 @@
 
 | You have | Do this |
 |---|---|
-| Any phone or laptop | Open **https://YOUR-SITE.pages.dev** |
-| Android, and want the app | Download **[bunk-on.apk](https://github.com/YOUR-USERNAME/bunk-on/releases/latest/download/bunk-on.apk)** |
+| Any phone or laptop | Open **https://bunkon.pages.dev** |
+| Android, and want the app | Download **[bunk-on.apk](https://github.com/jithin2007/bunk-on/releases/latest/download/bunk-on.apk)** |
 | iPhone or iPad | Open the website in Safari, tap **Share**, then **Add to Home Screen** |
 
 ### Installing on Android
